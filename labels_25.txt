@@ -1,0 +1,25 @@
+circle
+square
+triangle
+star
+lightning
+fence
+castle
+bridge
+stop sign
+snowflake
+sword
+cannon
+boomerang
+anvil
+campfire
+dog
+bee
+spider
+dragon
+helicopter
+bandage
+diamond
+tornado
+line
+zigzag
