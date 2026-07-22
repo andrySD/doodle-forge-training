@@ -32,13 +32,16 @@ doodle-forge/assets/recognition_model/quickdraw_model.tflite
 doodle-forge/assets/recognition_model/labels.txt
 ```
 
-## Google Colab
+## Google Colab / local notebook
 
 Open `colab/train_doodle_forge_25.ipynb` for the accuracy-first GPU workflow:
 
 - Quick Draw **simplified vector** strokes → Flutter-like 64×64 rasterization
 - SE-ResNet-50 float32 TFLite export (`[1,64,64,1] → [1,25]`, ~100–120 MB)
 - Start with `SMOKE_TEST=True`, then set `SMOKE_TEST=False` for the full run
+
+On **Colab**, cache/outputs go under `/content/...` (or Drive if enabled).  
+On **local Jupyter**, paths auto-switch to `local_run/` in the repo root (gitignored). Run the notebook from the repo root or `colab/`.
 
 **Note:** the Colab export is **not** drop-in compatible with the current Flutter app (still hardcoded to 28×28). Migrate `canvas_preprocessor.dart` and `quickdraw_classifier.dart` before replacing assets. Keep polarity `bg=0 / stroke=1`.
 
