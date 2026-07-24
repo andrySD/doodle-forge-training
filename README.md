@@ -32,18 +32,30 @@ doodle-forge/assets/recognition_model/quickdraw_model.tflite
 doodle-forge/assets/recognition_model/labels.txt
 ```
 
-## Google Colab / local notebook
+## Colab / Kaggle / local notebook
 
 Open `colab/train_doodle_forge_25.ipynb` for the accuracy-first GPU workflow:
 
 - Quick Draw **simplified vector** strokes → Flutter-like 64×64 rasterization
 - SE-ResNet-50 float32 TFLite export (`[1,64,64,1] → [1,25]`, ~100–120 MB)
-- Start with `SMOKE_TEST=True`, then set `SMOKE_TEST=False` for the full run
+- Start with `SMOKE_TEST=True` (default), confirm train/val rise together, then set `SMOKE_TEST=False` for the full run
+- Per-class TFRecords are **interleaved** so every batch sees many of the 25 classes (fixes the old ~4-class block reader)
 
-On **Colab**, cache/outputs go under `/content/...` (or Drive if enabled).  
-On **local Jupyter**, paths auto-switch to `local_run/` in the repo root (gitignored). Run the notebook from the repo root or `colab/`.
+Paths auto-detect the runtime:
 
-**Note:** the Colab export is **not** drop-in compatible with the current Flutter app (still hardcoded to 28×28). Migrate `canvas_preprocessor.dart` and `quickdraw_classifier.dart` before replacing assets. Keep polarity `bg=0 / stroke=1`.
+| Runtime | Cache / outputs |
+|---|---|
+| **Colab** | `/content/...` or Google Drive if `USE_DRIVE_CACHE=True` |
+| **Kaggle** | `/kaggle/working/doodle_forge_training` (Settings: GPU + **Internet ON**) |
+| **Local** | `local_run/` in the repo root (gitignored) |
+
+Checkpoints and metrics are written under `output/<PIPELINE_VERSION>/` (currently `v2-class-balanced`). **Do not resume** unversioned `output/best_se_resnet50.keras` files from before this fix — they were trained on class-blocked streams and are incompatible with the current pipeline.
+
+**Smoke acceptance before a full run:** class-diversity audit shows 25/25 classes; `val_accuracy` should climb across smoke epochs; clean train≈val (not a fake ~95% train vs ~35% val gap).
+
+On Kaggle, to reuse downloads across sessions: save the working folder as a Dataset and set `KAGGLE_INPUT_CACHE` to its `/kaggle/input/...` path.
+
+**Note:** the export is **not** drop-in compatible with the current Flutter app (still hardcoded to 28×28). Migrate `canvas_preprocessor.dart` and `quickdraw_classifier.dart` before replacing assets. Keep polarity `bg=0 / stroke=1`.
 
 ## Classes
 
