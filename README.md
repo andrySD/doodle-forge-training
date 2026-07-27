@@ -55,6 +55,13 @@ Checkpoints and metrics are written under `output/<PIPELINE_VERSION>/` (currentl
 
 On Kaggle, to reuse downloads across sessions: save the working folder as a Dataset and set `KAGGLE_INPUT_CACHE` to its `/kaggle/input/...` path.
 
+Notebook **cell outputs are stripped from git** with [`nbstripout`](https://github.com/kynan/nbstripout) (`.gitattributes`). After cloning once:
+
+```bash
+pip install nbstripout
+nbstripout --install --attributes .gitattributes
+```
+
 **Note:** the export is **not** drop-in compatible with the current Flutter app (still hardcoded to 28×28). Migrate `canvas_preprocessor.dart` and `quickdraw_classifier.dart` before replacing assets. Keep polarity `bg=0 / stroke=1`.
 
 ## Export TFLite locally (no retrain)
