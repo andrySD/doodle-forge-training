@@ -296,7 +296,7 @@ def main() -> int:
     print("Done. Copy into Flutter:")
     print("  doodle-forge/assets/recognition_model/quickdraw_model.tflite")
     print("  doodle-forge/assets/recognition_model/labels.txt")
-    print("Note: app must accept 64×64 (still hardcoded 28×28 until migrated).")
+    print("Note: Flutter app must use 64×64 input (canvas_preprocessor + quickdraw_classifier).")
     return 0
 
 

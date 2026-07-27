@@ -7,9 +7,6 @@ venv/
 .env
 
 # Training artifacts (generated at runtime)
-data/*.npy
-output/*
-!output/.gitkeep
 local_run/
 
 # OS / editor

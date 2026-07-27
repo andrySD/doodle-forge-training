@@ -2,7 +2,7 @@
 
 Training pipeline for the [Doodle Forge](https://github.com/andrySD/doodle-forge) Quick Draw classifier (25 classes).
 
-Trains a small CNN on [Google Quick Draw](https://github.com/googlecreativelab/quickdraw-dataset) data, mixes in synthetic geometric strokes, and exports a float32 TFLite model for the Flutter app.
+Trains **SE-ResNet-50** on [Google Quick Draw](https://github.com/googlecreativelab/quickdraw-dataset) **simplified vector** strokes, rasterized to **64×64** (Flutter-like Bresenham, polarity `bg=0 / stroke=1`), and exports a float32 TFLite model (`[1,64,64,1] → [1,25]`, ~100–120 MB).
 
 ## Setup
 
@@ -12,34 +12,12 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Train locally
+## Train (Colab / Kaggle / local Jupyter)
 
-```bash
-python train_doodle_forge_25.py
-```
+Open `colab/train_doodle_forge_25.ipynb`:
 
-On first run, category `.npy` files are downloaded into `data/` (not committed to git). Outputs are written to `output/`:
-
-- `quickdraw_model.tflite`
-- `labels.txt`
-- `best_model.keras`
-- `confusion_matrix.npy`
-
-Copy the TFLite model and labels into the Flutter app:
-
-```text
-doodle-forge/assets/recognition_model/quickdraw_model.tflite
-doodle-forge/assets/recognition_model/labels.txt
-```
-
-## Colab / Kaggle / local notebook
-
-Open `colab/train_doodle_forge_25.ipynb` for the accuracy-first GPU workflow:
-
-- Quick Draw **simplified vector** strokes → Flutter-like 64×64 rasterization
-- SE-ResNet-50 float32 TFLite export (`[1,64,64,1] → [1,25]`, ~100–120 MB)
 - Start with `SMOKE_TEST=True` (default), confirm train/val rise together, then set `SMOKE_TEST=False` for the full run
-- Per-class TFRecords are **interleaved** so every batch sees many of the 25 classes (fixes the old ~4-class block reader)
+- Per-class TFRecords are **interleaved** so every batch sees many of the 25 classes
 
 Paths auto-detect the runtime:
 
@@ -49,7 +27,7 @@ Paths auto-detect the runtime:
 | **Kaggle** | `/kaggle/working/doodle_forge_training` (Settings: GPU + **Internet ON**) |
 | **Local** | `local_run/` in the repo root (gitignored) |
 
-Checkpoints and metrics are written under `output/<PIPELINE_VERSION>/` (currently `v2-class-balanced`). **Do not resume** unversioned `output/best_se_resnet50.keras` files from before this fix — they were trained on class-blocked streams and are incompatible with the current pipeline.
+Checkpoints and metrics are written under `local_run/output/<PIPELINE_VERSION>/` (currently `v2-class-balanced`). **Do not resume** unversioned checkpoints from before the class-balanced pipeline — they used class-blocked streams.
 
 **Smoke acceptance before a full run:** class-diversity audit shows 25/25 classes; `val_accuracy` should climb across smoke epochs; clean train≈val (not a fake ~95% train vs ~35% val gap).
 
@@ -62,11 +40,18 @@ pip install nbstripout
 nbstripout --install --attributes .gitattributes
 ```
 
-**Note:** the export is **not** drop-in compatible with the current Flutter app (still hardcoded to 28×28). Migrate `canvas_preprocessor.dart` and `quickdraw_classifier.dart` before replacing assets. Keep polarity `bg=0 / stroke=1`.
+Copy exported artifacts into the Flutter app:
+
+```text
+doodle-forge/assets/recognition_model/quickdraw_model.tflite
+doodle-forge/assets/recognition_model/labels.txt
+```
+
+Update `canvas_preprocessor.dart` and `quickdraw_classifier.dart` for **64×64** input before replacing assets.
 
 ## Export TFLite locally (no retrain)
 
-If training finished on RunPod/Colab but TFLite conversion hung, copy `best_se_resnet50.keras` into `local_run/output/v2-class-balanced/` (already gitignored) and run:
+If training finished on RunPod/Colab but TFLite conversion hung, copy `best_se_resnet50.keras` into `local_run/output/v2-class-balanced/` and run:
 
 ```bash
 source .venv/bin/activate   # required — plain `python3` may not have TensorFlow
