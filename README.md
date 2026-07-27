@@ -57,6 +57,19 @@ On Kaggle, to reuse downloads across sessions: save the working folder as a Data
 
 **Note:** the export is **not** drop-in compatible with the current Flutter app (still hardcoded to 28×28). Migrate `canvas_preprocessor.dart` and `quickdraw_classifier.dart` before replacing assets. Keep polarity `bg=0 / stroke=1`.
 
+## Export TFLite locally (no retrain)
+
+If training finished on RunPod/Colab but TFLite conversion hung, copy `best_se_resnet50.keras` into `local_run/output/v2-class-balanced/` (already gitignored) and run:
+
+```bash
+source .venv/bin/activate   # required — plain `python3` may not have TensorFlow
+python export_tflite_from_checkpoint.py
+```
+
+Writes `quickdraw_model.tflite` + `labels.txt` next to the checkpoint.
+
+RunPod checkpoints are Keras **2.15**; local TF **2.21** cannot `load_model` them directly (`keras.src.engine.functional`). The export script rebuilds the SE-ResNet-50 graph and loads weights from the `.keras` zip — no need to downgrade TensorFlow.
+
 ## Classes
 
 See `labels_25.txt` for the 25-class label order. It must match `assets/recognition_model/labels.txt` in the Flutter repo.
