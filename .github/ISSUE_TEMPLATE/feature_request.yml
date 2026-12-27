@@ -1,0 +1,69 @@
+name: Feature request
+description: Propose a new capability, model change, or workflow improvement.
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for proposing an improvement. Please keep scope focused and describe the engineering problem, not only the desired technology.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or motivation
+      description: What problem are you trying to solve? Include observed limitations or evidence when possible.
+      placeholder: Describe the current limitation and why it matters.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the change you want, including affected pipeline stages, flags, or files.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options:
+        - Data download / rasterization
+        - TFRecord pipeline / caching
+        - Model architecture
+        - Training / augmentation
+        - Evaluation / calibration
+        - TFLite export / Flutter integration
+        - Documentation / contributor workflow
+        - Other / not sure
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives and trade-offs
+      description: What other approaches could solve this? Note accuracy, model size, runtime, or compatibility impacts.
+    validations:
+      required: false
+  - type: textarea
+    id: validation
+    attributes:
+      label: How could this be validated?
+      description: Describe checks, smoke tests, metrics, or parity tests that would prove the change works.
+    validations:
+      required: false
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Links, references, related issues, or constraints (for example Flutter app dependency or 200 MB budget).
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and did not find a duplicate.
+          required: true
+        - label: This request is scoped to the training/export pipeline (or clearly states the cross-repo Flutter impact).
+          required: true

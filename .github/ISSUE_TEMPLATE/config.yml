@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Doodle Forge Flutter app issues
+    url: https://github.com/andrySD/doodle-forge/issues
+    about: Report app UI, canvas preprocessing, or on-device inference issues in the Flutter repository.
+  - name: Quick, Draw! Dataset documentation
+    url: https://github.com/googlecreativelab/quickdraw-dataset
+    about: Dataset contents, format, and licensing information from Google.
