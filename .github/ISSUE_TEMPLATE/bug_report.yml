@@ -1,0 +1,80 @@
+name: Bug report
+description: Report a problem with training, evaluation, export, or the notebook.
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please do not include secrets, tokens, checkpoints, dataset files, or local absolute paths.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the actual behavior, including the error message or incorrect output.
+      placeholder: Describe the failure and what you observed.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+      description: What should have happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include the exact notebook cell, flag, or command and the minimal sequence that reproduces the problem.
+      placeholder: |
+        1. Runtime: Colab / Kaggle / local Jupyter
+        2. SMOKE_TEST value
+        3. Cell or command
+        4. Observed result
+    validations:
+      required: true
+  - type: dropdown
+    id: runtime
+    attributes:
+      label: Runtime
+      options:
+        - Google Colab
+        - Kaggle
+        - Local Jupyter
+        - Local export script (export_tflite_from_checkpoint.py)
+        - Other / not sure
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment details
+      description: Python version, TensorFlow/Keras version, GPU availability, and any relevant checkpoint origin (for example RunPod/Keras 2.15).
+      placeholder: "Python 3.13, TensorFlow 2.21 / Keras 3, CPU, checkpoint from Keras 2.15"
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs or screenshots
+      description: Paste only the relevant excerpt. Remove local paths, usernames, and any sensitive information.
+      render: shell
+    validations:
+      required: false
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Anything else that helps diagnose the issue (config changes, pipeline version, label order, recent modifications).
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and did not find a duplicate.
+          required: true
+        - label: I removed secrets, checkpoints, dataset files, notebook outputs, and local absolute paths from this report.
+          required: true
